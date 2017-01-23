@@ -77,14 +77,14 @@ Go 프로그램의 가이드 투어
 - [The Go image/draw package](https://golang.org/blog/go-imagedraw-package) - [image/draw](https://golang.org/pkg/image/draw/) 패키지의 기본 개념
 
 ### 도구들
-- [About the Go command](https://golang.org/doc/articles/go_command.html) - why we wrote it, what it is, what it's not, and how to use it.
-- [C? Go? Cgo!](https://golang.org/blog/c-go-cgo) - linking against C code with [cgo](https://golang.org/cmd/cgo/).
+- [About the Go command](https://golang.org/doc/articles/go_command.html) - 왜 우리는 이것을 써야하는지, 이것이 무엇인지, 무엇이 아닌지, 어떻게 써야 하는지에 대한 설명.
+- [C? Go? Cgo!](https://golang.org/blog/c-go-cgo) - [cgo](https://golang.org/cmd/cgo/)를 이용해 C 언어와 링크 하기.
 - [Debugging Go Code with GDB](https://golang.org/doc/gdb)
-- [Godoc: documenting Go code](https://golang.org/blog/godoc-documenting-go-code) - writing good documentation for [godoc](https://golang.org/cmd/godoc/).
+- [Godoc: documenting Go code](https://golang.org/blog/godoc-documenting-go-code) - [godoc](https://golang.org/cmd/godoc/) 로 좋은 문서 작성하기.
 - [Profiling Go Programs](https://golang.org/blog/profiling-go-programs)
-- [Data Race Detector](https://golang.org/doc/articles/race_detector.html) - a manual for the data race detector.
-- [Introducing the Go Race Detector](https://golang.org/blog/race-detector) - an introduction to the race detector.
-- [A Quick Guide to Go's Assembler](https://golang.org/doc/asm) - an introduction to the assembler used by Go.
+- [Data Race Detector](https://golang.org/doc/articles/race_detector.html) - data race detector 설명서.
+- [Introducing the Go Race Detector](https://golang.org/blog/race-detector) - race detector 소개.
+- [A Quick Guide to Go's Assembler](https://golang.org/doc/asm) - Go 에서 사용된 어셈블러 소개.
 
 ### 더보기
 더 많은 Go 읽을 거리들은 [Wiki](https://golang.org/wiki) 의 [Articles](https://golang.org/wiki/Articles) 페이지에 있습니다.
@@ -111,4 +111,4 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ---
 Except as [noted](https://developers.google.com/site-policies#restrictions), the content of this page is licensed under the Creative Commons Attribution 3.0 License, and code is licensed under a [BSD license](https://golang.org/LICENSE).
 
-명시된 경우를 제외하고, 이 페이지의 내용은 Creative Commons Attribution 3.0 License를 따르며 코드는 BSD 라이센스를 따릅니다 
+명시된 경우를 제외하고, 이 페이지의 내용은 Creative Commons Attribution 3.0 라이센스를 따르며 코드는 BSD 라이센스를 따릅니다 

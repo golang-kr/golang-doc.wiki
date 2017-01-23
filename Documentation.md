@@ -47,7 +47,7 @@ Go 언어 스팩 공식 문서.
 ### 배포 이력
 Go 언어 배포 버전들의 변경 이력입니다.
 
-## 읽어볼 거리
+## 읽을 거리
 
 ### Go 블로그
 Go 개발팀 및 게스트가 제공하는 소식과 깊이 있는 기사들이 있는 공식 블로그.
@@ -85,3 +85,13 @@ Go 프로그램의 가이드 투어
 - [Data Race Detector](https://golang.org/doc/articles/race_detector.html) - a manual for the data race detector.
 - [Introducing the Go Race Detector](https://golang.org/blog/race-detector) - an introduction to the race detector.
 - [A Quick Guide to Go's Assembler](https://golang.org/doc/asm) - an introduction to the assembler used by Go.
+
+### 더보기
+더 많은 Go 읽을 거리들은 [Wiki](https://golang.org/wiki) 의 [Articles](https://golang.org/wiki/Articles) 페이지에 있습니다.
+
+## 토크
+
+### [Go 언어 비디오 투어](http://research.swtch.com/gotour)
+Go 를 빠르거 재미있고 생산적으로 만드는 세 가지: 인터페이스 리플렉션,동시성. 이 세 가지를 이용해 간단한 웹크롤러를 만들어 봅니다.
+
+### 

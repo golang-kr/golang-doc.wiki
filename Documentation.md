@@ -54,44 +54,44 @@ Go 개발팀 및 게스트가 제공하는 소식과 깊이 있는 기사들이 
 
 ### 코드 가이드
 Go 프로그램의 가이드 투어
-- [Go 언어 첫번째 클래스, 함수들](https://golang.org/doc/codewalk/functions)
-- [임의의 텍스트 만들기: 마르코브 체인(Markov chain) 알고리즘](https://golang.org/doc/codewalk/markov)
-- [통신을 통한 메모리 공유](https://golang.org/doc/codewalk/sharemem)
-- [웹 어플리케이션 작성하기 - 간단한 웹 어플리케이션 만들기](https://golang.org/doc/articles/wiki/)
+- [Go 언어 첫번째 클래스, 함수들](//golang.org/doc/codewalk/functions)
+- [임의의 텍스트 만들기: 마르코브 체인(Markov chain) 알고리즘](//golang.org/doc/codewalk/markov)
+- [통신을 통한 메모리 공유](//golang.org/doc/codewalk/sharemem)
+- [웹 어플리케이션 작성하기 - 간단한 웹 어플리케이션 만들기](//golang.org/doc/articles/wiki/)
 
 ### 언어 설명
-- [JSON-RPC: a tale of interfaces](https://golang.org/blog/json-rpc-tale-of-interfaces)
-- [Go's Declaration Syntax](https://golang.org/blog/gos-declaration-syntax)
-- [Defer, Panic, and Recover](https://golang.org/blog/defer-panic-and-recover)
-- [Go Concurrency Patterns: Timing out, moving on](https://golang.org/blog/go-concurrency-patterns-timing-out-and)
-- [Go Slices: usage and internals](https://golang.org/blog/go-slices-usage-and-internals)
-- [A GIF decoder: an exercise in Go interfaces](https://golang.org/blog/gif-decoder-exercise-in-go-interfaces)
-- [Error Handling and Go](https://golang.org/blog/error-handling-and-go)
-- [Organizing Go code](https://golang.org/blog/organizing-go-code)
+- [JSON-RPC: a tale of interfaces](//golang.org/blog/json-rpc-tale-of-interfaces)
+- [Go's Declaration Syntax](//golang.org/blog/gos-declaration-syntax)
+- [Defer, Panic, and Recover](//golang.org/blog/defer-panic-and-recover)
+- [Go Concurrency Patterns: Timing out, moving on](//golang.org/blog/go-concurrency-patterns-timing-out-and)
+- [Go Slices: usage and internals](//golang.org/blog/go-slices-usage-and-internals)
+- [A GIF decoder: an exercise in Go interfaces](//golang.org/blog/gif-decoder-exercise-in-go-interfaces)
+- [Error Handling and Go](//golang.org/blog/error-handling-and-go)
+- [Organizing Go code](//golang.org/blog/organizing-go-code)
  
 ### 패키지 설명
-- [JSON and Go](https://golang.org/blog/json-and-go) - [json](https://golang.org/pkg/encoding/json/) 패키지 사용 방법
-- [Gobs of data](https://golang.org/blog/gobs-of-data) - [gob](https://golang.org/pkg/encoding/gob/) 패키지의 디자인과 사용법
-- [The Laws of Reflection](https://golang.org/blog/laws-of-reflection) - [reflect](https://golang.org/pkg/reflect/) 패키지의 기본 개념
-- [The Go image package](https://golang.org/blog/go-image-package) - [image](https://golang.org/pkg/image/) 패키지의 기본 개념
-- [The Go image/draw package](https://golang.org/blog/go-imagedraw-package) - [image/draw](https://golang.org/pkg/image/draw/) 패키지의 기본 개념
+- [JSON and Go](//golang.org/blog/json-and-go) - [json](//golang.org/pkg/encoding/json/) 패키지 사용 방법
+- [Gobs of data](//golang.org/blog/gobs-of-data) - [gob](//golang.org/pkg/encoding/gob/) 패키지의 디자인과 사용법
+- [The Laws of Reflection](//golang.org/blog/laws-of-reflection) - [reflect](//golang.org/pkg/reflect/) 패키지의 기본 개념
+- [The Go image package](//golang.org/blog/go-image-package) - [image](//golang.org/pkg/image/) 패키지의 기본 개념
+- [The Go image/draw package](//golang.org/blog/go-imagedraw-package) - [image/draw](//golang.org/pkg/image/draw/) 패키지의 기본 개념
 
 ### 도구들
-- [About the Go command](https://golang.org/doc/articles/go_command.html) - 왜 우리는 이것을 써야하는지, 이것이 무엇인지, 무엇이 아닌지, 어떻게 써야 하는지에 대한 설명.
-- [C? Go? Cgo!](https://golang.org/blog/c-go-cgo) - [cgo](https://golang.org/cmd/cgo/)를 이용해 C 언어와 링크 하기.
-- [Debugging Go Code with GDB](https://golang.org/doc/gdb)
-- [Godoc: documenting Go code](https://golang.org/blog/godoc-documenting-go-code) - [godoc](https://golang.org/cmd/godoc/) 로 좋은 문서 작성하기.
-- [Profiling Go Programs](https://golang.org/blog/profiling-go-programs)
-- [Data Race Detector](https://golang.org/doc/articles/race_detector.html) - data race detector 설명서.
-- [Introducing the Go Race Detector](https://golang.org/blog/race-detector) - race detector 소개.
-- [A Quick Guide to Go's Assembler](https://golang.org/doc/asm) - Go 에서 사용된 어셈블러 소개.
+- [About the Go command](//golang.org/doc/articles/go_command.html) - 왜 우리는 이것을 써야하는지, 이것이 무엇인지, 무엇이 아닌지, 어떻게 써야 하는지에 대한 설명.
+- [C? Go? Cgo!](//golang.org/blog/c-go-cgo) - [cgo](//golang.org/cmd/cgo/)를 이용해 C 언어와 링크 하기.
+- [Debugging Go Code with GDB](//golang.org/doc/gdb)
+- [Godoc: documenting Go code](//golang.org/blog/godoc-documenting-go-code) - [godoc](//golang.org/cmd/godoc/) 로 좋은 문서 작성하기.
+- [Profiling Go Programs](//golang.org/blog/profiling-go-programs)
+- [Data Race Detector](//golang.org/doc/articles/race_detector.html) - data race detector 설명서.
+- [Introducing the Go Race Detector](//golang.org/blog/race-detector) - race detector 소개.
+- [A Quick Guide to Go's Assembler](//golang.org/doc/asm) - Go 에서 사용된 어셈블러 소개.
 
 ### 더보기
-더 많은 Go 읽을 거리들은 [Wiki](https://golang.org/wiki) 의 [Articles](https://golang.org/wiki/Articles) 페이지에 있습니다.
+더 많은 Go 읽을 거리들은 [Wiki](//golang.org/wiki) 의 [Articles](//golang.org/wiki/Articles) 페이지에 있습니다.
 
 ## 토크
 
-### [Go 언어 비디오 투어](http://research.swtch.com/gotour)
+### [Go 언어 비디오 투어](//research.swtch.com/gotour)
 Go 를 빠르거 재미있고 생산적으로 만드는 세 가지: 인터페이스 리플렉션,동시성. 이 세 가지를 이용해 간단한 웹크롤러를 만들어 봅니다.
 
 ### [우아하게 성장하는 코드](//vimeo.com/53221560)
@@ -101,14 +101,14 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 동시성은 고성능의 네트워크 서비스를 설계하는 핵심입니다. Go 동시성의 기본(Go루틴과 채널)은 동시 실행을 표현하는데 단순하고 효율적인 방법을 제공합니다. 이 동영상에서 단순한 Go 코드를 이용해 까다로운 동시성 문제를 어떻게 매끄럽게 풀어가는지 볼 수 있습니다.
 
 ### 더보기
-더 많은 토크 영상들은 [wiki](https://golang.org/wiki/GoTalks) 페이지의 [Go Talk site](https://golang.org/talks) 에서 볼 수 있습니다.
+더 많은 토크 영상들은 [wiki](//golang.org/wiki/GoTalks) 페이지의 [Go Talk site](//golang.org/talks) 에서 볼 수 있습니다.
 
 
 ## 비영어권 문서
-다른 지역언어로 작성된 문서들은 [Wiki](https://golang.org/wiki) 페이지의 [NonEnglish](https://golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
+다른 지역언어로 작성된 문서들은 [Wiki](//golang.org/wiki) 페이지의 [NonEnglish](//golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
 
 
 ---
-Except as [noted](https://developers.google.com/site-policies#restrictions), the content of this page is licensed under the Creative Commons Attribution 3.0 License, and code is licensed under a [BSD license](https://golang.org/LICENSE).
+Except as [noted](https://developers.google.com/site-policies#restrictions), the content of this page is licensed under the Creative Commons Attribution 3.0 License, and code is licensed under a [BSD license](//golang.org/LICENSE).
 
 명시된 경우를 제외하고, 이 페이지의 내용은 Creative Commons Attribution 3.0 라이센스를 따르며 코드는 BSD 라이센스를 따릅니다 

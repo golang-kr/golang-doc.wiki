@@ -21,35 +21,35 @@ screencast 로도 가능한 이 문서는 go command 를 이용해 패키지들�
 ### 효율적인 Go
 이 문서는 깔끔하고 관례에 맞는 Go 코드를 작성하는 가이드입니다. 새로운 Go 프로그래머는 꼭 읽기를 바랍니다. 이 문서는 Go 둘러보기와 언어 스팩에 대한 보충 설명입니다. 따라서 Go 언어 둘러보기와 언어 스팩을 먼저 보시기 바랍니다.
 
-### 자주 묻는 질문(FAQ)
+### [자주 묻는 질문(FAQ)](//golang.org/doc/faq)
 Go 언에 대한 일반적인 질문과 답변들.
 
-### Go 위키
+### [Go 위키](//golang.org/wiki)
 Go 커뮤니티가 관리하는 위키 문서.
 
 ### 더보기
-보다 많은 Go 학습 자료가 위키의 Learn 페이지에 있습니다.
+보다 많은 Go 학습 자료가 [Wiki](//golang.org/wiki)의 [Learn](//golang.org/wiki/Learn) 페이지에 있습니다.
 
 ## 참고 문서
 
-### 패키지 문서
+### [패키지 문서](//golang.org/pkg/)
 Go 표준 라이브러리 설명 문서.
 
-### 커멘드 문서
+### [커멘드 문서](//golang.org/doc/cmd)
 Go 도구들 설명 문서.
 
-### 언어 스팩
+### [언어 스팩](//golang.org/ref/spec)
 Go 언어 스팩 공식 문서.
 
-### Go 메모리 모델
+### [Go 메모리 모델](//golang.org/ref/mem)
 어떤 Go루틴(goroutine) 에서 다른 Go루틴에서 갱신하는 변수를 적절히 읽는 것을 보장하기 위한 조건들에 대한 설명입니다.
 
-### 배포 이력
+### [배포 이력](//golang.org/doc/devel/release.html)
 Go 언어 배포 버전들의 변경 이력입니다.
 
 ## 읽을 거리
 
-### Go 블로그
+### [Go 블로그](//blog.golang.org/)
 Go 개발팀 및 게스트가 제공하는 소식과 깊이 있는 기사들이 있는 공식 블로그.
 
 ### 코드 가이드

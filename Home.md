@@ -89,7 +89,7 @@ Go 프로그램의 가이드 투어
 ### 더보기
 더 많은 Go 읽을 거리들은 [Wiki](//golang.org/wiki) 의 [Articles](//golang.org/wiki/Articles) 페이지에 있습니다.
 
-## 토크
+## 강연
 
 ### [Go 언어 비디오 투어](//research.swtch.com/gotour)
 Go 를 빠르거 재미있고 생산적으로 만드는 세 가지: 인터페이스 리플렉션,동시성. 이 세 가지를 이용해 간단한 웹크롤러를 만들어 봅니다.

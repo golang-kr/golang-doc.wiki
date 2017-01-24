@@ -12,13 +12,13 @@ Go 컴파일러, 도구들, 라이브러리들을 다운로드하고 인스톨 �
 
 ## Go 학습하기
 
-### [Go 언어 둘러보기 (영문)](//tour.golang.org/) [(한글)](//go-tour-kr.appspot.com/)
+### [Go 언어 둘러보기(영문)](//tour.golang.org/) [(한글)](//go-tour-kr.appspot.com/)
 Go 언어에 대한 대화식 설명이 3개의 섹션을 통해 이뤄집니다. 첫번째 섹션에서는 기본적인 문법과 데이터 구조를 다루고, 두번째 섹션에서는 메소드와 인터페이스에 대해 설명합니다. 세번째 섹션에서는 동시성의 기본을 다룹니다. 각 섹션의 마지막에는 몇가지 연습 문제가 있으니 실습을 해볼 수 있습니다. 이 가이드는 온라인에서 볼 수도 있고, 로컬 컴퓨터에 설치할 수도 있습니다. 
 
 ### Go 코드를 작성하는 방법
 screencast 로도 가능한 이 문서는 go command 를 이용해 패키지들을 가져오고 빌드하여 인스톨하는 방법, 명령을 실행하고, 테스트를 실행하는 방법을 설명합니다.
 
-### [효과적인(Effective) Go (영문)](//golang.org/doc/effective_go.html) [(한글)](https://gosudaweb.gitbooks.io/effective-go-in-korean/content/)
+### [Effective Go(영문)](//golang.org/doc/effective_go.html) [(한글)](https://gosudaweb.gitbooks.io/effective-go-in-korean/content/)
 이 문서는 깔끔하고 관례에 맞는 Go 코드를 작성하는 가이드입니다. 새로운 Go 프로그래머는 꼭 읽기를 바랍니다. 이 문서는 Go 둘러보기와 언어 스팩에 대한 보충 설명입니다. 따라서 Go 언어 둘러보기와 언어 스팩을 먼저 보시기 바랍니다.
 
 ### [자주 묻는 질문(FAQ)](//golang.org/doc/faq)

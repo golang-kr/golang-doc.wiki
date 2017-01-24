@@ -91,7 +91,31 @@ Import 경로
 
     $ mkdir -p $GOPATH/src/github.com/user
 
-## 첫 번째 프로그램
+## 여러분의 첫 번째 프로그램
+
+간단한 프로그램을 컴파일하고 실행하기 위해, 먼저 패키지 경로(`github.com/user/hello` 사용)를 선택하고, workspace 내에 해당 패키지 디렉토리를 만듭니다.
+
+    $ mkdir $GOPATH/src/github.com/user/hello
+
+다음으로, 아래의 Go 코드가 포함 된 `hello.go` 라는 파일을 해당 디랙토리 내에 작성하십시오.
+
+    package main
+
+    import "fmt"
+
+    func main() {
+	    fmt.Printf("Hello, world.\n")
+    }
 
 
+이제 go tool 을 이용해 빌드하고 설치할 수 있습니다.
+
+    $ go install github.com/user/hello
+
+시스템의 어느 곳에서나 해당 프로그램(command)를 실행할 수 있습니다. go tool은 `GOPATH`로 지정된 workspace에서 `github.com/user/hello` 패키지를 검색하여 소스 코드를 찾습니다.
+
+package 디렉토리에서 `go install`을 실행하면 패키지 경로는 생략 할 수 있습니다.
+
+    $ cd $GOPATH/src/github.com/user/hello
+    $ go install
 

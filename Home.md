@@ -18,7 +18,7 @@ Go 언어에 대한 대화식 설명이 3개의 섹션을 통해 이뤄집니다
 ### Go 코드를 작성하는 방법
 screencast 로도 가능한 이 문서는 go command 를 이용해 패키지들을 가져오고 빌드하여 인스톨하는 방법, 명령을 실행하고, 테스트를 실행하는 방법을 설명합니다.
 
-### 효율적인 Go
+### [효과적인(Effective) Go](https://gosudaweb.gitbooks.io/effective-go-in-korean/content/)
 이 문서는 깔끔하고 관례에 맞는 Go 코드를 작성하는 가이드입니다. 새로운 Go 프로그래머는 꼭 읽기를 바랍니다. 이 문서는 Go 둘러보기와 언어 스팩에 대한 보충 설명입니다. 따라서 Go 언어 둘러보기와 언어 스팩을 먼저 보시기 바랍니다.
 
 ### [자주 묻는 질문(FAQ)](//golang.org/doc/faq)

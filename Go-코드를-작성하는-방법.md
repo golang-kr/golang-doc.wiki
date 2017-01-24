@@ -33,12 +33,12 @@ go tool은 소스 패키지를 빌드하고 결과 바이너리들을 `pkg` 및 
 실제로 작업 공간이 어떻게 보이는지 알려주기 위해 다음과 같은 예가 있습니다:
 
     bin/
-        hello                          # command 실행 프로그램
-        outyet                         # command 실행 프로그램
+        hello                      # command 실행 프로그램
+        outyet                     # command 실행 프로그램
     pkg/
         linux_amd64/
             github.com/golang/example/
-                stringutil.a           # 패키지 객체
+                stringutil.a       # 패키지 객체
     src/
         github.com/golang/example/
             .git/                      # Git 저장소 메타 데이터

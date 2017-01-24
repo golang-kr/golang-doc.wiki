@@ -28,7 +28,7 @@ Go 언에 대한 일반적인 질문과 답변들.
 Go 커뮤니티가 관리하는 위키 문서.
 
 ### 더보기
-보다 많은 Go 학습 자료가 [Wiki](//golang.org/wiki)의 [Learn](//golang.org/wiki/Learn) 페이지에 있습니다.
+보다 많은 Go 학습 자료가 [Wiki](//golang.org/wiki) 의 [Learn](//golang.org/wiki/Learn) 페이지에 있습니다.
 
 ## 참고 문서
 
@@ -105,7 +105,7 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 
 
 ## 비영어권 문서
-다른 지역언어로 작성된 문서들은 [Wiki](//golang.org/wiki) 페이지의 [NonEnglish](//golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
+다른 지역언어로 작성된 문서들은 [Wiki](//golang.org/wiki) 의 [NonEnglish](//golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
 
 
 ---

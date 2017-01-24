@@ -107,8 +107,3 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ## 비영어권 문서
 다른 지역 언어로 작성된 문서들은 [Wiki](//golang.org/wiki) 의 [NonEnglish](//golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
 
-
----
-Except as [noted](https://developers.google.com/site-policies#restrictions), the content of this page is licensed under the Creative Commons Attribution 3.0 License, and code is licensed under a [BSD license](//golang.org/LICENSE).
-
-명시된 경우를 제외하고, 이 페이지의 내용은 Creative Commons Attribution 3.0 라이센스를 따르며 코드는 BSD 라이센스를 따릅니다 

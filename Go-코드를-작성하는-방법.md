@@ -119,3 +119,6 @@ package 디렉토리에서 `go install`을 실행하면 패키지 경로는 생�
     $ cd $GOPATH/src/github.com/user/hello
     $ go install
 
+
+(작성중 ...)
+

@@ -119,6 +119,215 @@ package 디렉토리에서 `go install`을 실행하면 패키지 경로는 생�
     $ cd $GOPATH/src/github.com/user/hello
     $ go install
 
+이 명령은 는 `hello` command를 빌드하여 실행 바이너리를 생성합니다. 그런 다음 이 바이너리를 workspace 의 `bin` 디렉토리에 `hello`(Windows 환경에서는 `hello.exe`)로 설치합니다. 우리의 예제에서는 `$GOPATH/bin/hello`,즉 `$HOME/work/bin/hello` 입니다.
 
+
+go tool은 오류가 발생할 때만 아웃풋이 출력됨으로,이 명령들이 아무런 출력을 하지 않으면 성공적으로 수행된 것 입니다.
+
+이제 커멘드 라인에서 전체 경로를 입력하여 프로그램을 실행할 수 있습니다.
+
+    $ $GOPATH/bin/hello
+    Hello, world.
+
+또는 `$GOPATH/bin` 을 `PATH` 에 추가했었다면, 바이너리 이름만으로도 가능합니다.
+  
+    $ hello
+    Hello, world.
+
+소스 관리 시스템을 사용하는 경우, 이제 저장소를 초기화하고 파일들을 추가하고 첫 번째 변경 사항을 커밋하는 것이 좋습니다. 다시 말하지만, 이 단계는 선택 사항입니다: 꼭 소스 관리 시스템을 사용하여 Go 코드를 작성할 필요는 없습니다.
+
+    $ cd $GOPATH/src/github.com/user/hello
+    $ git init
+    Initialized empty Git repository in /home/user/work/src/github.com/user/hello/.git/
+    $ git add hello.go
+    $ git commit -m "initial commit"
+    [master (root-commit) 0b4507d] initial commit
+     1 file changed, 1 insertion(+)
+      create mode 100644 hello.go
+
+코드를 원격 저장소로 푸시하는 것은 여러분의 연습 과제로 남겨 둡니다.
+
+## 여러분의 첫 번째 라이브러리
+
+라이브러리를 작성하고 `hello` 프로그램에서 사용해봅시다.
+
+첫 번째 단계는 패키지 경로(`github.com/user/stringutil`을 사용)를 선택하고 패키지 디렉토리를 만드는 것입니다.
+
+    $ mkdir $GOPATH/src/github.com/user/stringutil
+
+그런 다음, 아래처럼 해당 디렉토리에 `reverse.go` 라는 파일을 작성하십시오.
+
+    // 패키지 stringutil 은 문자열 작업을 위한 유틸리티 함수들을 포함하고 있음
+    package stringutil
+
+    // Reverse 는 인자 문자열을 rune-wise 방식으로 왼쪽에서 오른쪽으로 반전하여 리턴합니다.
+    func Reverse(s string) string {
+        r := []rune(s)
+        for i, j := 0, len(r)-1; i < len(r)/2; i, j = i+1, j-1 {
+            r[i], r[j] = r[j], r[i]
+        }
+        return string(r)
+    }
+
+이제 패키지가 `go build` 로 컴파일되는지 테스트하십시오.
+
+    $ go build github.com/user/stringutil
+
+또는 패키지의 소스 디렉토리에서 작업하고 있는 경우 단지 아래처럼 해도 됩니다.
+
+    $ go build
+
+이는 목적 파일을 생성하지는 않습니다. 목적 파일을 생성하려면 `go install` 을 사용하여 패키지 오브젝트를 workspace 의 `pkg` 디렉토리에 설치할 수 있습니다.
+
+
+`stringutil` 패키지가 빌드되는지 확인한 후, 원래의 `hello.go`($GOPATH/src/github.com/user/hello)를 수정하여 이 라이브러리를 사용할 수 있습니다.
+
+    package main
+
+    import (
+        "fmt"
+
+        "github.com/user/stringutil"
+    )
+
+    func main() {
+        fmt.Printf(stringutil.Reverse("!oG ,olleH"))
+    }
+
+go tool이 패키지 또는 바이너리를 설치할 때마다 종속성이 있는 패키지도 설치합니다. 그래서 `hello` 프로그램을 설치할 때는
+
+    $ go install github.com/user/hello
+
+`stringutil` 패키지도 자동으로 설치됩니다.
+
+새 버전의 프로그램을 실행하면 새로운 반전된 메시지를 볼 수 있습니다.
+
+    $ hello
+    Hello, Go!
+
+위의 단계를 수행 한 후, workspace 는 다음과 같은 상태가 되어야합니다.
+
+    bin/
+       hello                 # command 실행파일
+    pkg/
+        linux_amd64/          # 여러분의 OS와 아키텍쳐에 따라 다름
+            github.com/user/
+                stringutil.a  # package 오브젝트
+    src/
+        github.com/user/
+            hello/
+                hello.go      # command 소스
+            stringutil/
+                reverse.go    # package 소스 
+
+
+`go install` 은 `pkg/linux_amd64` 디렉토리 내에 소스 디렉토리와 대응하는 stringutil.a 오프젝트를 둡니다. 이렇게 하면 이후에 go tool을 호출 할 때 패키지 오브젝트를 찾을 수 있고 패키지를 불필요하게 다시 컴파일하지 않아도 됩니다. `linux_amd64` 부분은 크로스-컴파일을 돕기 위한 부분으로 시스템의 운영 체제와 아키텍처를 반영합니다.
+
+Go 실행 파일은 정적으로 링크됩니다: 패키지 오브젝트는 Go 프로그램을 실행하는 데 필요하지 않습니다.
+
+## 패키지 이름
+Go 소스 파일의 첫 번째 명령문은 다음과 같아야합니다.
+
+ 패키지 이름
+여기서 name 은 가져 오기에 대한 패키지의 기본 이름입니다. 패키지의 모든 파일은 동일한 name 사용해야합니다.
+
+Go의 관습은 패키지 이름이 가져 오기 경로의 마지막 요소라는 것입니다. " crypto/rot13 "으로 가져온 패키지의 이름은 rot13 이어야합니다.
+
+실행 가능한 명령은 항상 package main 사용해야 package main .
+
+패키지 이름은 단일 바이너리에 링크 된 모든 패키지에서 고유해야하며, 가져 오기 경로 (전체 파일 이름)는 고유해야한다는 요구 사항은 없습니다.
+
+Go의 명명 규칙에 대한 자세한 내용은 Effective Go 를 참조하십시오.
+
+테스트
+Go에는 go test 명령과 testing 패키지로 구성된 경량 테스트 프레임 워크가 있습니다.
+
+_test.go 에서 끝나는 이름의 파일을 작성하여 테스트를 작성합니다. _test.go 에는 서명이 func (t *testing.T) 인 TestXXX 라는 TestXXX 가 들어 있습니다. 테스트 프레임 워크는 이러한 각 기능을 실행합니다. 함수가 t.Error 또는 t.Fail 과 같은 실패 함수를 호출하면 테스트는 실패한 것으로 간주됩니다.
+
+다음 Go 코드를 포함하는 $GOPATH/src/github.com/user/stringutil/reverse_test.go 파일을 만들어 stringutil 패키지에 테스트를 추가하십시오.
+
+ package stringutil
+
+ 가져 오기 "테스트"
+
+ func TestReverse (t * testing.T) {
+	 cases : = [] struct {
+		 에서, 원하는 문자열
+	 } {
+		 { "Hello, world", "dlrow, olleH"},
+		 { "안녕하세요, 세계", "계계, olleH"},
+		 { "", ""},
+	 }
+	 _, c : = 범위 사례 {
+		 got : = Reverse (c.in)
+		 만약에! = c.want {
+			 t.Errorf ( "역순 (% q) == % q, % q", c.in, got, c.want)
+		 }
+	 }
+ }
+그런 다음 go test 실행하십시오.
+
+ $ go test github.com/user/stringutil
+ 확인 github.com/user/stringutil 0.165s
+항상 그렇듯이 패키지 디렉토리에서 go 도구를 실행하는 경우 패키지 경로를 생략 할 수 있습니다.
+
+ $ go 테스트
+ 확인 github.com/user/stringutil 0.165s
+자세한 내용은 go help test 를 실행하고 테스트 패키지 설명서 를 참조하십시오.
+
+원격 패키지
+가져 오기 경로는 Git 또는 Mercurial과 같은 개정 제어 시스템을 사용하여 패키지 소스 코드를 얻는 방법을 설명 할 수 있습니다. go 도구는이 등록 정보를 사용하여 원격 저장소에서 패키지를 자동으로 가져옵니다. 예를 들어,이 문서에서 설명하는 예제는 GitHub github.com/golang/example 에서 호스팅되는 Git 저장소에도 보관됩니다. 저장소 URL을 패키지의 가져 오기 경로에 포함 시키면 go get 은 자동으로 패치를 가져 와서 빌드하고 설치합니다.
+
+ $ go get github.com/golang/example/hello
+ $ $ GOPATH / bin / hello
+ 안녕하세요, 예제로 이동하십시오!
+지정된 패키지가 작업 공간에 GOPATH get을 실행하여 GOPATH 에 GOPATH 첫 번째 작업 공간에 GOPATH 합니다. 패키지가 이미 존재하면 go get 은 원격 패치를 건너 뛰고 go install 과 동일하게 동작합니다.
+
+위의 go get 명령을 실행하면 작업 영역 디렉토리 트리가 다음과 같이 표시됩니다.
+
+ 큰 상자/
+     hello # 명령 실행 파일
+ pkg /
+     linux_amd64 /
+         github.com/golang/example/
+             stringutil.a # 패키지 객체
+         github.com/user/
+             stringutil.a # 패키지 객체
+ src /
+     github.com/golang/example/
+	 .git / # 저장소 메타 데이터
+         안녕하세요/
+             hello.go # 명령 소스
+         stringutil /
+             reverse.go # 패키지 소스
+             reverse_test.go # 테스트 소스
+     github.com/user/
+         안녕하세요/
+             hello.go # 명령 소스
+         stringutil /
+             reverse.go # 패키지 소스
+             reverse_test.go # 테스트 소스
+GitHub에서 호스팅되는 hello 명령은 동일한 저장소 내의 stringutil 패키지에 따라 달라집니다. hello.go 파일의 가져 오기는 동일한 가져 오기 경로 규칙을 사용하므로 go get 명령은 종속 패키지를 찾아서 설치할 수도 있습니다.
+
+ import "github.com/golang/example/stringutil"
+이 규칙은 Go 패키지를 다른 사람들이 사용할 수있게 만드는 가장 쉬운 방법입니다. Go Wiki 및 godoc.org 는 외부 Go 프로젝트 목록을 제공합니다.
+
+go 도구 go 원격 저장소를 사용하는 방법에 대한 자세한 내용은 go help importpath 참조하십시오.
+
+무엇 향후 계획
+golang -announce 메일 링리스트를 구독 하면 새로운 안정 버전의 Go가 릴리스 될 때 알림을받을 수 있습니다.
+
+명확하고 관용적 인 Go 코드 작성에 대한 팁은 Effective Go 를 참조하십시오.
+
+적절한 언어를 배우려면 Go Tour (투어)를 선택하십시오.
+
+Go 언어와 라이브러리 및 도구에 대한 심도있는 기사 모음을 보려면 설명서 페이지 를 방문하십시오.
+
+도움 받기
+실시간 도움을 얻으려면 Freenode IRC 서버에있는 도움이되는 gophers에게 도움을 요청하십시오.
+
+Go 언어 토론을위한 공식 메일 링리스트는 Go Nuts 입니다.
+
+Go 이슈 트래커 를 사용하여 버그를보고하십시오.
 (작성중 ...)
 

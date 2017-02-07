@@ -100,14 +100,14 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ### [Go 동시성 패턴들](//www.youtube.com/watch?v=f6kdp27TYZs)
 동시성은 고성능의 네트워크 서비스를 설계하는 핵심입니다. Go 동시성의 기본(Go루틴과 채널)은 동시 실행을 표현하는데 단순하고 효율적인 방법을 제공합니다. 이 동영상에서 단순한 Go 코드를 이용해 까다로운 동시성 문제를 어떻게 매끄럽게 풀어가는지 볼 수 있습니다.
 
-### 더보기
+### 더 보기
 더 많은 토크 영상들은 [wiki](//golang.org/wiki/GoTalks) 페이지의 [Go Talk site](//golang.org/talks) 에서 볼 수 있습니다.
 
 
 ## 비영어권 문서
 다른 지역 언어로 작성된 문서들은 [Wiki](//golang.org/wiki) 의 [NonEnglish](//golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
 
-## 한글 자료 더보기
+## 한글 자료 더 보기
 
 ### [Go 프로그래밍 입문](http://codingnuri.com/golang-book/)
 이 책은 **An Introduction to Programming in Go** 의 한국어 번역판입니다.

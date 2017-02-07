@@ -113,6 +113,6 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 이 책은 **An Introduction to Programming in Go** 의 한국어 번역판입니다.
 
 ### [Go by Example 한국어 버전](https://mingrammer.com/gobyexample/)
-https://gobyexample.com 의 한국어 버전입니다.
+gobyexample.com 의 한국어 버전입니다.
 
 ### 

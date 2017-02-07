@@ -115,4 +115,5 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ### [Go by Example 한국어 버전](https://mingrammer.com/gobyexample/)
 **gobyexample.com** 의 한국어 버전입니다.
 
-### 
+### [Network programming with Go](https://www.joinc.co.kr/w/man/12/golang/networkProgramming)
+**jan.newmarch.name/go/** 문서의 한국어 번역 문서입니다.

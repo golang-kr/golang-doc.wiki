@@ -64,7 +64,7 @@ go tool은 소스 패키지를 빌드하고 결과 바이너리들을 `pkg` 및 
 
 Command 및 라이브러리는 다양한 종류의 소스 패키지로부터 빌드됩니다. 우리는 나중에 그 구별 방식(패키지 이름)을 이야기 할 것입니다.
 
-## `GOPATH` 환경 변수
+### `GOPATH` 환경 변수
 `GOPATH` 환경 변수는 workspace 의 위치를 ​​지정합니다. 아마도 Go 코드를 개발할 때 설정해야 할 유일한 환경 변수 일 것입니다.
 
 먼저, workspace 디렉토리를 만들고 아래처럼 `GOPATH`를 설정하십시오. workspace는 원하는 위치 어디든 가능하지만, 이 문서에서는 `$HOME/work` 를 사용합니다. 이 경로는 Go 배포판이 설치된 경로와 같아서는 안됩니다.(또 다른 일반적인 설정은 `GOPATH=$HOME`로 지정하는 방식이 있습니다.)
@@ -78,7 +78,7 @@ Command 및 라이브러리는 다양한 종류의 소스 패키지로부터 빌
 
 `GOPATH` 환경 변수 설정에 대한 자세한 설명은 [go help gopath](//golang.org/cmd/go/#hdr-GOPATH_environment_variable)을 참조하십시오.
 
-Import 경로
+### Import 경로
 `import 경로`는 패키지를 고유하게 식별하는 문자열입니다. 패키지의 `import 경로`는 workspace 또는 원격 저장소 내에서의 위치를 따릅니다(아래 설명 참조).
 
 표준 라이브러리의 패키지에는 "fmt" 및 "net/http" 와 같은 짧은 import 경로가 지원됩니다. 직접 만든 자신의 패키지의 경우, 표준 라이브러리 나 다른 외부 라이브러리와 추후 충돌날 가능성이 없는 베이스 경로를 선택해야합니다.
@@ -91,7 +91,7 @@ Import 경로
 
     $ mkdir -p $GOPATH/src/github.com/user
 
-## 여러분의 첫 번째 프로그램
+### 여러분의 첫 번째 프로그램
 
 간단한 프로그램을 컴파일하고 실행하기 위해, 먼저 패키지 경로(`github.com/user/hello` 사용)를 선택하고, workspace 내에 해당 패키지 디렉토리를 만듭니다.
 
@@ -147,7 +147,7 @@ go tool은 오류가 발생할 때만 아웃풋이 출력됨으로,이 명령들
 
 코드를 원격 저장소로 푸시하는 것은 여러분의 연습 과제로 남겨 둡니다.
 
-## 여러분의 첫 번째 라이브러리
+### 여러분의 첫 번째 라이브러리
 
 라이브러리를 작성하고 `hello` 프로그램에서 사용해봅시다.
 
@@ -225,109 +225,120 @@ go tool이 패키지 또는 바이너리를 설치할 때마다 종속성이 있
 
 Go 실행 파일은 정적으로 링크됩니다: 패키지 오브젝트는 Go 프로그램을 실행하는 데 필요하지 않습니다.
 
-## 패키지 이름
-Go 소스 파일의 첫 번째 명령문은 다음과 같아야합니다.
+### 패키지 이름
+Go 소스 파일의 첫 번째 선언문은 다음과 같아야합니다.
 
- 패키지 이름
-여기서 name 은 가져 오기에 대한 패키지의 기본 이름입니다. 패키지의 모든 파일은 동일한 name 사용해야합니다.
+    package name
 
-Go의 관습은 패키지 이름이 가져 오기 경로의 마지막 요소라는 것입니다. " crypto/rot13 "으로 가져온 패키지의 이름은 rot13 이어야합니다.
+여기서 `name` 은 import 에 대한 패키지의 기본 이름입니다. (하나의 패키지의 모든 파일은 동일한 `name` 사용해야합니다.)
 
-실행 가능한 명령은 항상 package main 사용해야 package main .
+Go의 관례는 패키지 이름이 import 경로의 마지막 요소입니다: `"crypto/rot13"` 으로 import 된 패키지의 이름은 `rot13` 이어야합니다.
 
-패키지 이름은 단일 바이너리에 링크 된 모든 패키지에서 고유해야하며, 가져 오기 경로 (전체 파일 이름)는 고유해야한다는 요구 사항은 없습니다.
+실행 가능한 command들은 항상 `package main`을 사용해야 합니다.
 
-Go의 명명 규칙에 대한 자세한 내용은 Effective Go 를 참조하십시오.
+패키지 이름은 단일 바이너리에 링크 된 모든 패키지들에서 고유할 필요는 없지만, import 경로(전체 파일 이름)는 고유해야 합니다.
 
-테스트
-Go에는 go test 명령과 testing 패키지로 구성된 경량 테스트 프레임 워크가 있습니다.
+Go의 명명 규칙에 대한 자세한 내용은 `Effective Go` 문서를 참조하십시오.
 
-_test.go 에서 끝나는 이름의 파일을 작성하여 테스트를 작성합니다. _test.go 에는 서명이 func (t *testing.T) 인 TestXXX 라는 TestXXX 가 들어 있습니다. 테스트 프레임 워크는 이러한 각 기능을 실행합니다. 함수가 t.Error 또는 t.Fail 과 같은 실패 함수를 호출하면 테스트는 실패한 것으로 간주됩니다.
+## 테스트
+Go에는 `go test` 명령과 `testing` 패키지로 구성된 경량 테스트 프레임워크가 있습니다.
 
-다음 Go 코드를 포함하는 $GOPATH/src/github.com/user/stringutil/reverse_test.go 파일을 만들어 stringutil 패키지에 테스트를 추가하십시오.
+`_test.go`로 끝나는 이름의 파일을 작성하여 테스트를 작성합니다. `_test.go` 파일에는 타입이 `func (t *testing.T)` 인 `TestXXX` 이름의 함수들이 들어있습니다. 테스트 프레임 워크는 이러한 각 함수를 실행합니다. 마약 함수가 `t.Error` 또는 `t.Fail` 과 같은 실패 함수를 호출하면, 테스트는 실패한 것으로 간주됩니다.
 
- package stringutil
+다음 Go 코드를 포함하는 `$GOPATH/src/github.com/user/stringutil/reverse_test.go` 파일을 만들어 stringutil 패키지에 테스트를 추가하십시오.
 
- 가져 오기 "테스트"
+    package stringutil
 
- func TestReverse (t * testing.T) {
-	 cases : = [] struct {
-		 에서, 원하는 문자열
-	 } {
-		 { "Hello, world", "dlrow, olleH"},
-		 { "안녕하세요, 세계", "계계, olleH"},
-		 { "", ""},
-	 }
-	 _, c : = 범위 사례 {
-		 got : = Reverse (c.in)
-		 만약에! = c.want {
-			 t.Errorf ( "역순 (% q) == % q, % q", c.in, got, c.want)
-		 }
-	 }
- }
-그런 다음 go test 실행하십시오.
+    import "testing"
 
- $ go test github.com/user/stringutil
- 확인 github.com/user/stringutil 0.165s
-항상 그렇듯이 패키지 디렉토리에서 go 도구를 실행하는 경우 패키지 경로를 생략 할 수 있습니다.
+    func TestReverse(t *testing.T) {
+        cases := []struct {
+            in, want string
+        }{
+            {"Hello, world", "dlrow ,olleH"},
+            {"Hello, 世界", "界世 ,olleH"},
+            {"", ""},
+        }
+        for _, c := range cases {
+            got := Reverse(c.in)
+            if got != c.want {
+            t.Errorf("Reverse(%q) == %q, want %q", c.in, got, c.want)
+            }
+        }
+    }
 
- $ go 테스트
- 확인 github.com/user/stringutil 0.165s
-자세한 내용은 go help test 를 실행하고 테스트 패키지 설명서 를 참조하십시오.
 
-원격 패키지
-가져 오기 경로는 Git 또는 Mercurial과 같은 개정 제어 시스템을 사용하여 패키지 소스 코드를 얻는 방법을 설명 할 수 있습니다. go 도구는이 등록 정보를 사용하여 원격 저장소에서 패키지를 자동으로 가져옵니다. 예를 들어,이 문서에서 설명하는 예제는 GitHub github.com/golang/example 에서 호스팅되는 Git 저장소에도 보관됩니다. 저장소 URL을 패키지의 가져 오기 경로에 포함 시키면 go get 은 자동으로 패치를 가져 와서 빌드하고 설치합니다.
+그런 다음 `go test` 실행하십시오:
 
- $ go get github.com/golang/example/hello
- $ $ GOPATH / bin / hello
- 안녕하세요, 예제로 이동하십시오!
-지정된 패키지가 작업 공간에 GOPATH get을 실행하여 GOPATH 에 GOPATH 첫 번째 작업 공간에 GOPATH 합니다. 패키지가 이미 존재하면 go get 은 원격 패치를 건너 뛰고 go install 과 동일하게 동작합니다.
+    $ go test github.com/user/stringutil
+    ok    github.com/user/stringutil 0.165s
 
-위의 go get 명령을 실행하면 작업 영역 디렉토리 트리가 다음과 같이 표시됩니다.
+항상 그렇듯이, 패키지 디렉토리에서 `go tool`를 실행하는 경우 패키지 경로를 생략 할 수 있습니다:
 
- 큰 상자/
-     hello # 명령 실행 파일
- pkg /
-     linux_amd64 /
-         github.com/golang/example/
-             stringutil.a # 패키지 객체
-         github.com/user/
-             stringutil.a # 패키지 객체
- src /
-     github.com/golang/example/
-	 .git / # 저장소 메타 데이터
-         안녕하세요/
-             hello.go # 명령 소스
-         stringutil /
-             reverse.go # 패키지 소스
-             reverse_test.go # 테스트 소스
-     github.com/user/
-         안녕하세요/
-             hello.go # 명령 소스
-         stringutil /
-             reverse.go # 패키지 소스
-             reverse_test.go # 테스트 소스
-GitHub에서 호스팅되는 hello 명령은 동일한 저장소 내의 stringutil 패키지에 따라 달라집니다. hello.go 파일의 가져 오기는 동일한 가져 오기 경로 규칙을 사용하므로 go get 명령은 종속 패키지를 찾아서 설치할 수도 있습니다.
+    $ go test
+    ok    github.com/user/stringutil 0.165s
 
- import "github.com/golang/example/stringutil"
-이 규칙은 Go 패키지를 다른 사람들이 사용할 수있게 만드는 가장 쉬운 방법입니다. Go Wiki 및 godoc.org 는 외부 Go 프로젝트 목록을 제공합니다.
+자세한 내용은 [go help test](//golang.org/cmd/go/#hdr-Test_packages) 를 실행하거나 [testing 패키지 문서](https://golang.org/pkg/testing/)를 참조하십시오.
 
-go 도구 go 원격 저장소를 사용하는 방법에 대한 자세한 내용은 go help importpath 참조하십시오.
+## 원격 패키지들
 
-무엇 향후 계획
-golang -announce 메일 링리스트를 구독 하면 새로운 안정 버전의 Go가 릴리스 될 때 알림을받을 수 있습니다.
+import 경로는 Git 또는 Mercurial과 같은 버전 관리 시스템을 사용하여 패키지 소스 코드를 얻는 방법을 명세 할 수 있습니다. go tool은 이 정보를 사용하여 원격 저장소에서 패키지를 자동으로 가져옵니다. 예를 들어,이 문서에서 설명하는 예제는 GitHub [github.com/golang/example](//github.com/golang/example) 에서 호스팅되는 Git 저장소에도 보관됩니다. 저장소 URL을 패키지의 import 경로에 포함 시키면 `go get` 은 자동으로 가져와 빌드하고 설치합니다.
 
-명확하고 관용적 인 Go 코드 작성에 대한 팁은 Effective Go 를 참조하십시오.
+    $ go get github.com/golang/example/hello
+    $ $GOPATH/bin/hello
+    Hello, Go examples!
 
-적절한 언어를 배우려면 Go Tour (투어)를 선택하십시오.
+지정된 패키지가 workspace 에 없으면, `go get` 명령은 `GOPATH` 의 첫 번째 workspace 에 패키지를 설치합니다.(패키지가 이미 존재하면, `go get` 은 원격에서 가져오기를 생략하고, go install 과 동일하게 동작합니다.)
 
-Go 언어와 라이브러리 및 도구에 대한 심도있는 기사 모음을 보려면 설명서 페이지 를 방문하십시오.
+위의 `go get` 명령을 실행하면, workspace 디렉토리 구조가 아래와 같이 보여야합니다:
 
-도움 받기
-실시간 도움을 얻으려면 Freenode IRC 서버에있는 도움이되는 gophers에게 도움을 요청하십시오.
+    bin/
+        hello                           # command 실행파일
+    pkg/
+        linux_amd64/
+            github.com/golang/example/
+                stringutil.a            # package 오브젝트
+            github.com/user/
+                stringutil.a            # package 오브젝트
+    src/
+        github.com/golang/example/
+	    .git/                       # Git 저장소 메타정보
+            hello/
+                hello.go                # command 소스
+            stringutil/
+                reverse.go              # package 소스
+                reverse_test.go         # test 소스
+        github.com/user/
+            hello/
+                hello.go                # command 소스
+            stringutil/
+                reverse.go              # package 소스
+                reverse_test.go         # test 소스
 
-Go 언어 토론을위한 공식 메일 링리스트는 Go Nuts 입니다.
 
-Go 이슈 트래커 를 사용하여 버그를보고하십시오.
-(작성중 ...)
+GitHub에서 호스팅되는 `hello` command는 동일한 저장소 내의 `stringutil` 패키지를 참조합니다. hello.go 파일의 import 는 동일한 import 경로 규칙을 사용하므로, `go get` 명령은 종속 패키지를 찾아서 설치할 수 있습니다.
+
+    import "github.com/golang/example/stringutil"
+
+이 규칙은 Go 패키지를 다른 사람들이 사용할 수 있게 만드는 가장 쉬운 방법입니다. [Go Wiki](//golang.org/wiki/Projects) 및 [godoc.org](//godoc.org/) 는 외부 Go 프로젝트들의 목록을 제공합니다.
+
+go tool을 이용해 원격 저장소를 사용하는 방법에 대한 자세한 내용은 [go help importpath](//golang.org/cmd/go/#hdr-Remote_import_paths) 참고하십시오.
+
+## 이후 볼 것들
+
+[golang-announce](//groups.google.com/group/golang-announce) 메일링 리스트를 구독 하면 새로운 안정 버전의 Go가 릴리스 될 때 알림을 받을 수 있습니다.
+
+명확하고 관용적인 Go 코드 작성에 대한 팁은 [Effective Go](//golang.org/doc/effective_go.html) 를 참조하십시오.
+
+언어 특성을 배우려면 [Go Tour](//tour.golang.org/) 를 보십시오.
+
+Go 언어와 라이브러리 및 도구에 대한 심도있는 기사들을 보려면 [documentation 페이지](//golang.org/doc/#articles) 를 방문하십시오.
+
+## 도움 받기
+실시간 도움을 얻으려면, [Freenode](http://freenode.net/) IRC 서버에있는 `#go-nuts` 에서 도움이 되는 고퍼들에게 도움을 요청하십시오.
+
+Go 언어 토론을 위한 공식 메일링 리스트는 [Go Nuts](https://groups.google.com/group/golang-nuts) 입니다.
+
+[Go 이슈 트래커](https://golang.org/issue)를 사용해 버그를 보고하십시오.
+
 

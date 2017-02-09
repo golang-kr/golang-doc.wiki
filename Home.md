@@ -126,8 +126,8 @@ Golang Korean Community 의 Go 관련 참고 문서들이 있습니다.
 
 ## 한국어 커뮤니티
 
-## [Golang Korea - Facebook Group](https://www.facebook.com/groups/golangko)
+### [Golang Korea - Facebook Group](https://www.facebook.com/groups/golangko)
 한국의 Go 언어 사용자 Facebook 공개 그룹입니다.
 
-## [GDG Korea Golang - Google+](https://plus.google.com/communities/115721275599816202991)
+### [GDG Korea Golang - Google+](https://plus.google.com/communities/115721275599816202991)
 GDG Golang Korea는 한국의 Go 언어 사용자 모임의 구글플러스 커뮤니티입니다.

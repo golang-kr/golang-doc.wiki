@@ -107,6 +107,9 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ## 비영어권 문서
 다른 지역 언어로 작성된 문서들은 [Wiki](//golang.org/wiki) 의 [NonEnglish](//golang.org/wiki/NonEnglish) 페이지에서 확인 가능합니다.
 
+---
+아래는 golang.org/doc/ 문서의 번역이 아닌 별도로 추가된 목록입니다.
+
 ## 한글 자료 더 보기
 
 ### [Go 프로그래밍 입문](http://codingnuri.com/golang-book/)

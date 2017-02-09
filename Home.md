@@ -110,7 +110,7 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ---
 아래는 golang.org/doc/ 문서의 번역이 아닌 별도로 추가된 목록입니다.
 
-## 한글 자료 더 보기
+## 한국어 자료 더 보기
 
 ### [Go 프로그래밍 입문](http://codingnuri.com/golang-book/)
 이 책은 **An Introduction to Programming in Go(2012)** 의 한국어 번역판입니다.
@@ -121,5 +121,13 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 ### [Network programming with Go 한국어](https://www.joinc.co.kr/w/man/12/golang/networkProgramming)
 **jan.newmarch.name/go/** 문서의 한국어 번역 문서입니다.
 
-### [mingrammer님의 블로그](https://mingrammer.com/) 
-Go Walkthrough 한국어 번역, Python vs Go 비교 레퍼런스 등  Go 관련 참고 자료들이 있습니다.
+### [Golang Korea github page](https://golangkorea.github.io/)
+Golang Korean Community 의 Go 관련 참고 문서들이 있습니다.
+
+## 한국어 커뮤니티
+
+## [Golang Korea - Facebook Group](https://www.facebook.com/groups/golangko)
+한국의 Go 언어 사용자 Facebook 공개 그룹입니다.
+
+## [GDG Korea Golang - Google+](https://plus.google.com/communities/115721275599816202991)
+GDG Golang Korea는 한국의 Go 언어 사용자 모임의 구글플러스 커뮤니티입니다.

@@ -120,3 +120,6 @@ Go 의 핵심 디자인 목표 중에 하나는 코드 적응성입니다: 심�
 
 ### [Network programming with Go](https://www.joinc.co.kr/w/man/12/golang/networkProgramming)
 **jan.newmarch.name/go/** 문서의 한국어 번역 문서입니다.
+
+### [mingrammer님의 블로그](https://mingrammer.com/) 
+Go Walkthrough 한국어 번역, Python vs Go 비교 레퍼런스 등  Go 관련 참고 자료들이 있습니다.

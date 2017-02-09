@@ -243,7 +243,7 @@ Go의 명명 규칙에 대한 자세한 내용은 `Effective Go` 문서를 참�
 ## 테스트
 Go에는 `go test` 명령과 `testing` 패키지로 구성된 경량 테스트 프레임워크가 있습니다.
 
-`_test.go`로 끝나는 이름의 파일을 작성하여 테스트를 작성합니다. `_test.go` 파일에는 타입이 `func (t *testing.T)` 인 `TestXXX` 이름의 함수들이 들어있습니다. 테스트 프레임 워크는 이러한 각 함수를 실행합니다. 마약 함수가 `t.Error` 또는 `t.Fail` 과 같은 실패 함수를 호출하면, 테스트는 실패한 것으로 간주됩니다.
+`_test.go`로 끝나는 이름의 파일을 작성하여 테스트를 작성합니다. `_test.go` 파일에는 타입이 `func (t *testing.T)` 인 `TestXXX` 이름의 함수들이 들어있습니다. 테스트 프레임 워크는 이러한 각 함수를 실행합니다. 만약 함수가 `t.Error` 또는 `t.Fail` 과 같은 실패 함수를 호출하면, 테스트는 실패한 것으로 간주됩니다.
 
 다음 Go 코드를 포함하는 `$GOPATH/src/github.com/user/stringutil/reverse_test.go` 파일을 만들어 stringutil 패키지에 테스트를 추가하십시오.
 

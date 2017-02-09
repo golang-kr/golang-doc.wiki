@@ -1,4 +1,4 @@
-https://golang.org/doc/code.html 문서를 번역한 한글 문서 입니다.
+https://golang.org/doc/code.html 문서의 한국어 번역 문서 입니다.
 
 ## 소개
 이 문서는 간단한 Go 패키지의 개발과 Go 패키지와 Command를 가져와 빌드하고, 설치하는 표준적인 방법 인 [go tool](//golang.org/cmd/go/) 을 소개합니다.

@@ -1,5 +1,5 @@
 * https://golang.org/doc/ 문서의 한국어 번역 문서 입니다.
-* Go wiki 처럼 Github 계정 유저라면 누구라도 수정 가능합니다.
+* [Go wiki](//github.com/golang/go/wiki) 처럼 Github 계정 유저라면 누구라도 수정 가능합니다.
 * Go를 학습하는데 도움이 되는 한글 자료 링크들을 연결해주시기 바랍니다.
 
 # Go 언어
